@@ -1,0 +1,18 @@
+[
+  {
+    "viewport": "D",
+    "errorFocused": true
+  },
+  {
+    "viewport": "D",
+    "successFocused": true
+  },
+  {
+    "viewport": "M",
+    "errorFocused": true
+  },
+  {
+    "viewport": "M",
+    "successFocused": true
+  }
+]

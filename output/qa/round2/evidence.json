@@ -1,0 +1,104 @@
+{
+  "errors": [],
+  "render": [
+    {
+      "calls": 60,
+      "triangles": 6916,
+      "stage": 1,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        18.51535112920595,
+        13.453946612382154,
+        -24.788377823014873
+      ]
+    },
+    {
+      "calls": 71,
+      "triangles": 6776,
+      "stage": 2,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        8.349187781962957,
+        16.07745104782247,
+        -11.388049457618019
+      ]
+    },
+    {
+      "calls": 55,
+      "triangles": 6688,
+      "stage": 3,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        12.989514047829473,
+        8.016790073113343,
+        -17.985317678170237
+      ]
+    },
+    {
+      "calls": 55,
+      "triangles": 6904,
+      "stage": 4,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        9.0004177193629,
+        11.999582405001268,
+        -13.000522118135242
+      ]
+    },
+    {
+      "calls": 55,
+      "triangles": 6904,
+      "stage": 4,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        9.0004177193629,
+        11.999582405001268,
+        -13.000522118135242
+      ]
+    },
+    {
+      "calls": 55,
+      "triangles": 6904,
+      "stage": 4,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        9.0004177193629,
+        11.999582405001268,
+        -13.000522118135242
+      ]
+    },
+    {
+      "calls": 55,
+      "triangles": 6904,
+      "stage": 4,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        9.0004177193629,
+        11.999582405001268,
+        -13.000522118135242
+      ]
+    },
+    {
+      "calls": 55,
+      "triangles": 6904,
+      "stage": 4,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        9.0004177193629,
+        11.999582405001268,
+        -13.000522118135242
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "width": 360,
+      "scrollWidth": 360
+    },
+    {
+      "width": 320,
+      "scrollWidth": 320
+    }
+  ],
+  "reducedTransition": "0s"
+}

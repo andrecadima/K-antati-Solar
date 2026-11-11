@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "run": 1,
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 1,
+        "best-practices": 1
+      },
+      "lcp": 2536.51525,
+      "tbt": 1,
+      "cls": 0
+    },
+    {
+      "run": 2,
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 1,
+        "best-practices": 1
+      },
+      "lcp": 2531.4294,
+      "tbt": 0.5,
+      "cls": 0
+    },
+    {
+      "run": 3,
+      "scores": {
+        "performance": 0.97,
+        "accessibility": 1,
+        "best-practices": 1
+      },
+      "lcp": 2532.99095,
+      "tbt": 1.5,
+      "cls": 0
+    }
+  ],
+  "median": {
+    "run": 3,
+    "scores": {
+      "performance": 0.97,
+      "accessibility": 1,
+      "best-practices": 1
+    },
+    "lcp": 2532.99095,
+    "tbt": 1.5,
+    "cls": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "host": "Apple M5 Pro",
+  "viewport": "1440x900",
+  "browser": "Chrome headless local",
+  "renderedFrames": 220,
+  "samples": 218,
+  "medianFrameMs": 16.699999999999818,
+  "medianFPS": 59.88023952095874,
+  "limitation": "Medición del host local durante transiciones; no acredita Android físico ni la pantalla de feria."
+}

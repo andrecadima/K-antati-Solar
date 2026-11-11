@@ -1,0 +1,39 @@
+{
+  "emptyAxe": [],
+  "chunks": [
+    {
+      "path": ".next/static/chunks/3jnpxdet932_c.js",
+      "gzipBytes": 142
+    },
+    {
+      "path": ".next/static/chunks/0d2390dloivam.js",
+      "gzipBytes": 277814
+    }
+  ],
+  "total3DGzip": 277956,
+  "reduced": {
+    "before": {
+      "calls": 55,
+      "triangles": 6904,
+      "stage": 4,
+      "cameraMode": "cut",
+      "cameraPosition": [
+        9,
+        12,
+        -13
+      ]
+    },
+    "after": {
+      "calls": 73,
+      "triangles": 7124,
+      "stage": 5,
+      "cameraMode": "cut",
+      "cameraPosition": [
+        11,
+        13,
+        -16
+      ]
+    },
+    "transition": "0s"
+  }
+}
