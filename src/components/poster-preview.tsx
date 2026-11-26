@@ -6,6 +6,7 @@ export default function Preview() {
     stage: number;
     product: boolean;
     back: boolean;
+    hero:boolean;
   } | null>(null);
   useEffect(() => {
     const p = new URLSearchParams(location.search);
@@ -13,6 +14,7 @@ export default function Preview() {
       stage: Number(p.get("stage") || 9),
       product: p.get("product") === "1",
       back: p.get("back") === "1",
+      hero:p.get("hero")==="1",
     });
   }, []);
   return (

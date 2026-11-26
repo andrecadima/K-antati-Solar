@@ -1,0 +1,79 @@
+{
+  "errors": [],
+  "checks": [
+    {
+      "width": 320,
+      "overflow": false,
+      "brand": {
+        "x": 20,
+        "y": 15.703125,
+        "width": 191.875,
+        "height": 36
+      }
+    },
+    {
+      "width": 360,
+      "overflow": false,
+      "brand": {
+        "x": 20,
+        "y": 15.703125,
+        "width": 191.875,
+        "height": 36
+      }
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "brand": {
+        "x": 21.4375,
+        "y": 13.703125,
+        "width": 213.1875,
+        "height": 40
+      }
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "brand": {
+        "x": 42.234375,
+        "y": 17.703125,
+        "width": 319.8125,
+        "height": 60
+      }
+    },
+    {
+      "width": 1080,
+      "overflow": false,
+      "brand": {
+        "x": 59.390625,
+        "y": 17.703125,
+        "width": 319.8125,
+        "height": 60
+      }
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "brand": {
+        "x": 79.1875,
+        "y": 17.703125,
+        "width": 319.8125,
+        "height": 60
+      }
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "brand": {
+        "x": 88,
+        "y": 17.703125,
+        "width": 319.8125,
+        "height": 60
+      }
+    },
+    {
+      "engine": "WebKit",
+      "overflow": false
+    }
+  ]
+}

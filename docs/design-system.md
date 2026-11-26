@@ -1,3 +1,5 @@
+> Iteración experimental: ver [Primera luz](cinematic/implementation.md), [dirección creativa](cinematic/creative-direction.md) y [sistema de diseño](cinematic/design-system.md). El texto siguiente documenta el baseline preservado.
+
 # K’antati Solar — Sistema de diseño
 
 Propietario de este documento: Claude Code (dirección creativa). Implementa: Codex.

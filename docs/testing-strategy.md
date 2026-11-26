@@ -1,3 +1,5 @@
+> Iteración experimental: ver [Primera luz](cinematic/implementation.md), [dirección creativa](cinematic/creative-direction.md) y [sistema de diseño](cinematic/design-system.md). El texto siguiente documenta el baseline preservado.
+
 # Pruebas y evidencias
 ## Estrategia
 Vitest valida entradas y CSV; comprueba persistencia entre procesos y respaldo/restauración en directorio temporal. Playwright levanta un servidor Next separado (puerto 3101, .next-test y SQLite de pruebas), sin credenciales ni datos del entorno de demostración.

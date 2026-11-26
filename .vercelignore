@@ -1,0 +1,15 @@
+.git
+node_modules
+.next
+.next-test
+.env*
+.vercel
+.deploy
+data
+backups
+output
+docs
+test-results
+playwright-report
+tests
+*.tsbuildinfo

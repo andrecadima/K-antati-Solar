@@ -1,5 +1,5 @@
 import { authorized, failure } from "@/lib/security";
-import { database, type Lead } from "@/lib/db";
+import { query, type Lead } from "@/lib/db";
 import { csvCell } from "@/lib/validation";
 export const runtime = "nodejs";
 export async function GET(req: Request) {
@@ -7,11 +7,13 @@ export async function GET(req: Request) {
   const u = new URL(req.url),
     q = (u.searchParams.get("q") || "").toLowerCase(),
     status = u.searchParams.get("status");
-  const leads = (
-    database()
-      .prepare("SELECT * FROM leads ORDER BY created_at DESC")
-      .all() as Lead[]
-  ).filter(
+  const [records, notes] = await Promise.all([
+    query<Lead>("SELECT * FROM leads ORDER BY created_at DESC"),
+    query<{ lead_id: string; body: string }>(
+      "SELECT lead_id,body FROM notes ORDER BY created_at",
+    ),
+  ]);
+  const leads = records.filter(
     (l) =>
       (!status || l.status === status) &&
       `${l.name} ${l.phone} ${l.email}`.toLowerCase().includes(q),
@@ -41,9 +43,8 @@ export async function GET(req: Request) {
       l.status,
       l.consent_at,
       l.created_at,
-      database()
-        .prepare("SELECT body FROM notes WHERE lead_id=? ORDER BY created_at")
-        .all(l.id)
+      notes
+        .filter((n) => n.lead_id === l.id)
         .map((n) => n.body)
         .join(" | "),
     ]),

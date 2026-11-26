@@ -1,0 +1,33 @@
+{
+  "before": {
+    "live": "true",
+    "button": "Versión estática",
+    "render": {
+      "calls": 58,
+      "triangles": 7138,
+      "stage": 1,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        19,
+        11.547233332432883,
+        -26.452766667567115
+      ]
+    }
+  },
+  "after": {
+    "live": "false",
+    "button": "Activar 3D",
+    "render": {
+      "calls": 58,
+      "triangles": 7138,
+      "stage": 1,
+      "cameraMode": "damped",
+      "cameraPosition": [
+        19,
+        11.547233332432883,
+        -26.452766667567115
+      ]
+    }
+  },
+  "errors": []
+}

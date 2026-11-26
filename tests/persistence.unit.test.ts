@@ -41,3 +41,8 @@ it("conserva un lead entre procesos y restaura un respaldo en base aislada", () 
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+it('rechaza SQLite efímero al ejecutar en Vercel',()=>{
+ const moduleUrl=new URL('../src/lib/db.ts',import.meta.url).href;
+ expect(()=>execFileSync(process.execPath,['--input-type=module','-e',`import {query} from ${JSON.stringify(moduleUrl)}; await query('SELECT 1');`],{env:{...process.env,VERCEL:'1',DATABASE_URL:''},stdio:'pipe'})).toThrow();
+});

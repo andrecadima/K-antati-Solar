@@ -1,4 +1,2 @@
-import Home from "@/components/home";
-export default function Page() {
-  return <Home />;
-}
+import CinematicHome from "@/components/cinematic-home";
+export default function Page() { return <CinematicHome />; }

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
+import { browserId } from "@/lib/browser-id";
 export function LeadForm({
   kiosk = false,
   onDone,
@@ -48,7 +49,7 @@ export function LeadForm({
     const form = e.currentTarget,
       f = new FormData(form),
       v = Object.fromEntries(f);
-    if (!key.current) key.current = crypto.randomUUID();
+    if (!key.current) key.current = browserId();
     try {
       const r = await fetch("/api/leads", {
         method: "POST",

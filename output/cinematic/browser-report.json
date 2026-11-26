@@ -1,0 +1,105 @@
+{
+  "errors": [],
+  "requests": [
+    {
+      "status": 400,
+      "url": "http://127.0.0.1:3005/api/leads"
+    }
+  ],
+  "checks": [
+    {
+      "kind": "desktop",
+      "overflow": false,
+      "canvases": 1
+    },
+    {
+      "kind": "mobile",
+      "overflow": false,
+      "canvases": 0
+    },
+    {
+      "persisted": true
+    },
+    {
+      "engine": "WebKit",
+      "overflow": false
+    }
+  ],
+  "scriptBytes": {
+    "desktop": {
+      "gzipBytes": 417936,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "startTime": 19.5,
+          "encodedBodySize": 3909
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/17_bc-r_vfump.js",
+          "startTime": 19.5,
+          "encodedBodySize": 3695
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/2h109kk8e6ri_.js",
+          "startTime": 19.5,
+          "encodedBodySize": 3072
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/2ztl-4kl4mf7k.js",
+          "startTime": 19.5,
+          "encodedBodySize": 8503
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/1egr3drbz0l3q.js",
+          "startTime": 19.5,
+          "encodedBodySize": 48465
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/39_j1bdzreq0m.js",
+          "startTime": 19.5,
+          "encodedBodySize": 71762
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/1_zfxuq4wj5zu.js",
+          "startTime": 91.30000000074506,
+          "encodedBodySize": 278530
+        }
+      ]
+    },
+    "mobile": {
+      "gzipBytes": 139406,
+      "scripts": [
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/1egr3drbz0l3q.js",
+          "startTime": 5.399999998509884,
+          "encodedBodySize": 48465
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/39_j1bdzreq0m.js",
+          "startTime": 5.399999998509884,
+          "encodedBodySize": 71762
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/turbopack-2u1d16houkiyo.js",
+          "startTime": 5.399999998509884,
+          "encodedBodySize": 3909
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/17_bc-r_vfump.js",
+          "startTime": 5.399999998509884,
+          "encodedBodySize": 3695
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/2h109kk8e6ri_.js",
+          "startTime": 5.5,
+          "encodedBodySize": 3072
+        },
+        {
+          "url": "http://127.0.0.1:3005/_next/static/chunks/2ztl-4kl4mf7k.js",
+          "startTime": 5.5,
+          "encodedBodySize": 8503
+        }
+      ]
+    }
+  }
+}

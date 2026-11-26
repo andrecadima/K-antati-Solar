@@ -2,6 +2,10 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  allowedDevOrigins: (process.env.APP_LAN_ORIGINS || "")
+    .split(",")
+    .filter(Boolean)
+    .map(origin => new URL(origin).hostname),
   distDir: process.env.KANTATI_TEST ? ".next-test" : ".next",
   async headers() {
     return [
@@ -11,7 +15,7 @@ const config: NextConfig = {
           {
             key: "Link",
             value:
-              '</posters/stage-9-mobile.avif>; rel=preload; as=image; type="image/avif"; media="(max-width: 767px)"; fetchpriority=high, </posters/stage-9.avif>; rel=preload; as=image; type="image/avif"; media="(min-width: 768px)"; fetchpriority=high',
+              '</cinematic/hero-maqueta-mobile.webp>; rel=preload; as=image; type="image/webp"; media="(max-width: 767px)"; fetchpriority=high, </cinematic/hero-maqueta.avif>; rel=preload; as=image; type="image/avif"; media="(min-width: 768px)"; fetchpriority=high',
           },
         ],
       },

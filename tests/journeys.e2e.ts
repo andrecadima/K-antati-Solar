@@ -12,7 +12,7 @@ test("registro persistente, idempotencia, acceso protegido y gestión completa",
   page,
   request,
 }) => {
-  const origin = { Origin: "http://127.0.0.1:3101" };
+  const origin = { Origin: "http://127.0.0.1:3104" };
   expect((await request.get("/api/admin/leads")).status()).toBe(401);
   expect((await request.get("/api/admin/export")).status()).toBe(401);
   expect(
@@ -109,11 +109,13 @@ test("responsive, teclado y presentación", async ({ page }) => {
   await page.goto("/presentacion");
   await page.keyboard.press("ArrowRight");
   await expect(
-    page.getByRole("heading", { name: "El sol empieza en tu techo." }),
+    page.getByRole("heading", { name: "Un módulo. Dos caras al sol." }),
   ).toBeVisible();
   await page.keyboard.press("End");
   await expect(
-    page.getByRole("heading", { name: "Gracias por mirar hacia el sol." }),
+    page.getByRole("heading", {
+      name: "Tu hogar puede dar el siguiente paso.",
+    }),
   ).toBeVisible();
 });
 test("accesibilidad automatizada pública y login", async ({ page }) => {
@@ -131,33 +133,182 @@ test("accesibilidad automatizada pública y login", async ({ page }) => {
   }
 });
 
-test("etapas por teclado y guía móvil bajo la escena fija", async ({
+test("seis etapas con scroll nativo, 3D automático móvil y presentación guiada", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#instalacion");
-  const step = page.getByRole("button", {
-    name: "Etapa 5: Módulos",
-    exact: true,
-  });
-  await step.focus();
-  await page.keyboard.press("Enter");
-  await expect(step).toHaveAttribute("aria-current", "step");
+  const rail = page.getByRole("navigation", { name: "Etapas de instalación" });
+  for (let i = 1; i <= 6; i++) {
+    await rail.getByRole("link", { name: "Etapa " + i, exact: true }).click();
+    await expect(page.locator(".cx-install-story")).toHaveAttribute(
+      "data-active-stage",
+      String(i),
+    );
+  }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/#instalacion");
   await page.reload();
-  await page
-    .getByLabel("Etapa de instalación", { exact: true })
-    .selectOption("5");
+  for (let i = 1; i <= 6; i++) {
+    await page
+      .locator("#etapa-" + i)
+      .evaluate((el) =>
+        el.scrollIntoView({ block: "start", behavior: "instant" }),
+      );
+    await expect(page.locator(".cx-install-story")).toHaveAttribute(
+      "data-active-stage",
+      String(i),
+    );
+  }
+  await page.locator("#etapa-4").scrollIntoViewIfNeeded();
+  const scene = page.locator(".cx-install-sticky");
+  await expect(scene.locator("canvas")).toBeVisible();
+  await expect(scene.locator(".cx-scene")).toHaveAttribute("data-live", "true");
+  await scene
+    .getByRole("button", { name: "Versión estática", exact: true })
+    .click();
+  await expect(scene.locator("canvas")).toHaveCount(0);
   await expect(
-    page.getByLabel("Etapa de instalación", { exact: true }),
-  ).toHaveValue("5");
-  const heading = page.locator("#etapa-5 h3"),
-    sticky = page.locator(".stage-sticky");
-  await expect(heading).toBeInViewport();
-  const h = await heading.boundingBox(),
-    s = await sticky.boundingBox();
-  expect(h!.y).toBeGreaterThanOrEqual(s!.y + s!.height);
-  await sticky.getByRole("button", { name: "Activar 3D", exact: true }).click();
-  await expect(sticky.locator("canvas")).toBeVisible();
+    scene.getByRole("button", { name: "Activar 3D", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(scene.locator("canvas")).toBeVisible();
+  await page.goto("/presentacion");
+  await page.keyboard.press("3");
+  await expect(page.locator(".cx-deck-house canvas")).toBeVisible();
+  for (let i = 1; i <= 6; i++) {
+    await expect(page.locator(".cx-deck-copy .cx-label")).toContainText(
+      "ETAPA " + i + " / 6",
+    );
+    if (i < 6) await page.keyboard.press("ArrowRight");
+  }
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("heading", { name: "Un solo equipo." }),
+  ).toBeVisible();
+  await page.keyboard.press("End");
+  await page.getByRole("button", { name: "Abrir formulario" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+});
+test("menú accesible, error de formulario y fallback sin WebGL", async ({
+  page,
+  browser,
+}) => {
+  await page.goto("/");
+  const menu = page.getByRole("button", { name: "Menú" });
+  await menu.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await page.locator("#contacto").scrollIntoViewIfNeeded();
+  await page
+    .getByRole("button", { name: "Quiero energía solar en mi hogar" })
+    .click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: "reduce",
+  });
+  await context.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (
+      this: HTMLCanvasElement,
+      ...args: Parameters<typeof original>
+    ) {
+      if (String(args[0]).startsWith("webgl")) return null;
+      return original.apply(this, args);
+    } as typeof original;
+  });
+  const fallback = await context.newPage();
+  await fallback.goto("http://127.0.0.1:3104/#etapa-6");
+  await expect(
+    fallback
+      .locator(".cx-install-sticky")
+      .getByRole("button", { name: "Vista ilustrativa" }),
+  ).toBeVisible();
+  await expect(fallback.locator("#etapa-6 h3")).toBeVisible();
+  await expect(fallback.locator("canvas")).toHaveCount(0);
+  await context.close();
+});
+test("contenido y pósters disponibles sin JavaScript", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("http://127.0.0.1:3104/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.locator(".cx-step>img")).toHaveCount(6);
+  for (const img of await page.locator(".cx-step>img").all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toBeVisible();
+    expect(
+      await img.evaluate(
+        (n: HTMLImageElement) => n.complete && n.naturalWidth > 0,
+      ),
+    ).toBeTruthy();
+  }
+  await context.close();
+});
+
+test("la barra cubre el pie del hero al navegar a Tecnología", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const bar = page.locator(".cx-nav");
+  await page.goto("/#tecnologia");
+  await expect(bar).toHaveCSS("background-color", "rgb(8, 18, 31)");
+  await page.goto("/");
+  await expect(bar).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await page.getByRole("link", { name: "DESLIZA", exact: true }).click();
+  await expect(bar).toHaveCSS("background-color", "rgb(8, 18, 31)");
+  await page.getByRole("button", { name: "Menú" }).click();
+  await page
+    .getByRole("navigation", { name: "Navegación principal" })
+    .getByRole("link", { name: "Tecnología" })
+    .click();
+  await expect(bar).toHaveCSS("background-color", "rgb(8, 18, 31)");
+  await page.screenshot({
+    path: "output/cinematic/desktop-tecnologia-corrected.png",
+  });
+});
+
+test("el módulo activa 3D en móvil también con ahorro de datos", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "connection", {
+      configurable: true,
+      value: { saveData: true },
+    }),
+  );
+  await page.goto("/#tecnologia");
+  const module = page.locator(".cx-product-scene");
+  await module.scrollIntoViewIfNeeded();
+  await expect(module.locator("canvas")).toBeVisible();
+  await expect(module).toHaveAttribute("data-live", "true");
+});
+
+test("3D sigue activo y anima después de una pausa entre etapas", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#etapa-1");
+  const shell = page.locator(".cx-install-sticky .cx-scene");
+  await expect(
+    shell.getByRole("button", { name: "Versión estática", exact: true }),
+  ).toBeVisible();
+  // Regression: the demand-loop idle gap used to trigger the four-second slow-frame fallback.
+  await page.waitForTimeout(5500);
+  await page
+    .locator("#etapa-2")
+    .evaluate((el) =>
+      el.scrollIntoView({ block: "start", behavior: "instant" }),
+    );
+  await expect(shell).toHaveAttribute("data-stage-view", "2");
+  await expect(shell).toHaveAttribute("data-live", "true");
+  await page.waitForTimeout(800);
+  await expect(shell.locator("canvas")).toBeVisible();
+  await expect(
+    shell.getByRole("button", { name: "Versión estática", exact: true }),
+  ).toBeVisible();
 });

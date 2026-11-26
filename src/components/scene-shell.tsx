@@ -1,6 +1,14 @@
 "use client";
+import { browserId } from "@/lib/browser-id";
 import dynamic from "next/dynamic";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Component,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from "react";
 const Scene = dynamic(() => import("./solar-scene"), { ssr: false });
 class SceneError extends Component<
   { children: ReactNode; onFail: () => void },
@@ -18,10 +26,10 @@ class SceneError extends Component<
   }
 }
 export default function SceneShell({
-  stage = 9,
+  stage = 1,
   product = false,
   back = false,
-  sun = 0.3,
+  progressRef,
   controls,
   onLiveChange,
 }: {
@@ -29,22 +37,21 @@ export default function SceneShell({
   product?: boolean;
   back?: boolean;
   sun?: number;
+  progressRef?: RefObject<number>;
   controls?: ReactNode;
   onLiveChange?: (live: boolean) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null),
-    identity = useRef(""),
-    [visible, setVisible] = useState(false),
+    identity = useRef("");
+  const [visible, setVisible] = useState(false),
     [staticMode, setStatic] = useState(false),
-    [ready, setReady] = useState(false),
-    [capable, setCapable] = useState(false);
+    [capable, setCapable] = useState(false),
+    [ready, setReady] = useState(false);
   useEffect(() => {
-    identity.current = crypto.randomUUID();
-    setStatic(matchMedia("(max-width:767px)").matches);
-    const n = navigator as Navigator & {
-      connection?: { saveData?: boolean };
-      deviceMemory?: number;
-    };
+    identity.current = browserId();
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
     const mobile = matchMedia("(max-width:767px)").matches;
     let supported = typeof WebGL2RenderingContext !== "undefined";
     if (!mobile) {
@@ -53,9 +60,7 @@ export default function SceneShell({
       supported = !!gl;
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
     }
-    setCapable(
-      supported && !n.connection?.saveData && (n.deviceMemory ?? 8) >= 4,
-    );
+    setCapable(supported);
     let inView = false;
     const activate = () => {
       if (inView && !document.hidden)
@@ -64,22 +69,38 @@ export default function SceneShell({
         );
       else setVisible(false);
     };
-    const choose = (e: Event) =>
-      setVisible(
-        (e as CustomEvent).detail === identity.current && !document.hidden,
-      );
+    const choose = (event: Event) => {
+      const chosen =
+        (event as CustomEvent).detail === identity.current && !document.hidden;
+      setVisible(chosen);
+      if (!chosen) setReady(false);
+    };
     window.addEventListener("kantati-scene", choose);
     document.addEventListener("visibilitychange", activate);
     const observer = new IntersectionObserver(
-      ([e]) => {
-        inView = e.isIntersecting;
+      ([entry]) => {
+        inView = entry.isIntersecting;
         activate();
       },
-      { threshold: 0.12 },
+      { threshold: 0.05 },
     );
-    if (ref.current) observer.observe(ref.current);
+    const preload = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!connection?.saveData && !matchMedia("(max-width:767px)").matches)
+            void import("./solar-scene");
+          preload.disconnect();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    if (ref.current) {
+      observer.observe(ref.current);
+      preload.observe(ref.current);
+    }
     return () => {
       observer.disconnect();
+      preload.disconnect();
       window.removeEventListener("kantati-scene", choose);
       document.removeEventListener("visibilitychange", activate);
     };
@@ -87,97 +108,57 @@ export default function SceneShell({
   const live = capable && visible && !staticMode;
   useEffect(() => onLiveChange?.(live), [live, onLiveChange]);
   const poster = product
-    ? "/posters/module-" + (back ? "back" : "front")
-    : "/posters/stage-" + stage;
+    ? "/cinematic/module-" + (back ? "back" : "front")
+    : "/cinematic/install-" + Math.min(6, stage);
   return (
     <div
       ref={ref}
       className={
-        "scene-shell " +
-        (product ? "product-scene" : "") +
-        (controls ? " story-scene" : "")
+        "scene-shell cx-scene " +
+        (product ? "cx-product-scene" : "cx-house-scene")
       }
       data-stage-view={stage}
       data-live={live}
     >
       <div className="scene-frame">
         <picture>
-          {stage === 9 && !product && (
-            <source
-              type="image/avif"
-              srcSet="/posters/stage-9-mobile.avif 780w, /posters/stage-9.avif 1200w"
-              sizes="(max-width:767px) 100vw,55vw"
-            />
-          )}
+          <source media="(max-width:767px)" srcSet={poster + "-mobile.webp"} />
           <img
             className="scene-poster"
-            srcSet={poster + "-mobile.webp 780w, " + poster + ".webp 1200w"}
-            sizes="(max-width:767px) 100vw,55vw"
-            fetchPriority={!product && stage === 9 ? "high" : "auto"}
             src={poster + ".webp"}
-            onError={(e) => {
-              e.currentTarget.removeAttribute("srcset");
-              e.currentTarget.src = "/house-fallback.svg";
-              e.currentTarget.onerror = null;
-            }}
-            width="1200"
-            height="900"
-            loading={!product && stage === 9 ? "eager" : "lazy"}
+            width={product ? 1200 : 1920}
+            height={product ? 1500 : 1080}
+            loading="lazy"
             alt={
               product
                 ? "Representación ilustrativa de un módulo fotovoltaico"
-                : "Maqueta ilustrativa de una vivienda de dos plantas"
+                : "Representación ilustrativa de una vivienda y su instalación solar"
             }
+            onError={(e) => {
+              e.currentTarget.src = "/house-fallback.svg";
+              e.currentTarget.onerror = null;
+            }}
           />
         </picture>
         {live && (
           <SceneError onFail={() => setStatic(true)}>
-            <Scene
-              stage={stage}
-              product={product}
-              back={back}
-              sun={sun}
-              onReady={() => setReady(true)}
-              onFail={() => setStatic(true)}
-            />
+            <div
+              className={"cx-canvas " + (ready ? "is-ready" : "")}
+              aria-hidden="true"
+            >
+              <Scene
+                stage={stage}
+                product={product}
+                back={back}
+                progressRef={progressRef}
+                onReady={() => setReady(true)}
+                onFail={() => {
+                  setStatic(true);
+                  setReady(false);
+                }}
+              />
+            </div>
           </SceneError>
-        )}
-        <span className="scene-index">
-          {product
-            ? "OBJETO 01 / MÓDULO FOTOVOLTAICO"
-            : "COCHABAMBA / ESTUDIO RESIDENCIAL"}
-        </span>
-        {!product && (stage === 2 || stage === 5 || stage === 9) && (
-          <span className="scene-ref">
-            <b>REF.</b>4 × 720 W · 2,88 kWp nominales
-            <small>Representación ilustrativa · sujeta a evaluación</small>
-          </span>
-        )}
-        {stage === 1 && (
-          <span className="scene-caption">
-            N ↑ · Orientación · Sombras · Espacio disponible
-          </span>
-        )}
-        {stage === 6 && (
-          <div className="equipment-labels" aria-hidden="true">
-            <span>Protecciones DC</span>
-            <span>Inversor</span>
-            <span>Tablero · AC</span>
-          </div>
-        )}
-        {stage === 7 && (
-          <div className="commission-checks">
-            <strong>Verificación técnica</strong>
-            {[
-              "Polaridad",
-              "Tensión",
-              "Continuidad",
-              "Puesta a tierra",
-              "Protecciones",
-            ].map((s) => (
-              <span key={s}>✓ {s}</span>
-            ))}
-          </div>
         )}
       </div>
       <div className="scene-toolbar">
@@ -199,14 +180,9 @@ export default function SceneShell({
               ? "Activar 3D"
               : ready
                 ? "Versión estática"
-                : "Vista ilustrativa"}
+                : "Cargando 3D…"}
         </button>
       </div>
-      {product && (
-        <small className="module-ref">
-          REF. Bluesun · 720 W nominales · N-Type bifacial
-        </small>
-      )}
     </div>
   );
 }

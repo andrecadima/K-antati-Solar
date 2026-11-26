@@ -9,18 +9,20 @@ cp .env.example .env.local
 npm run admin:setup
 npm run dev
 ```
-Web: http://127.0.0.1:3100 · CRM: /admin · Presentación: /presentacion?kiosco=1.
-No sobrescribir .env.local si ya existe. En esta sesión hay una credencial aleatoria local en data/admin-initial-password.txt, fuera de Git. Puede reemplazarse con admin:setup.
+La web abre en http://127.0.0.1:3001. El CRM está en `/admin` y la presentación en `/presentacion?kiosco=1`.
+Si ya existe `.env.local`, conserva ese archivo. `npm run admin:setup` prepara la credencial administrativa local.
+
+Usa `npm run dev:lan` para acceder desde otros dispositivos en la misma red. Consulta la [guía de red local](docs/cinematic/local-network.md).
 
 ## Verificar
 ```sh
+npm exec next typegen
 npm run typecheck
 npm test
-npx playwright install chromium webkit
 npm run test:e2e
 npm run build
 npm run backup
 ```
-Los tests E2E levantan servidor/base separados. Playwright usa Chrome instalado; ajustar channel en playwright.config.ts si se utiliza Chromium. No ejecutar sobre una base real.
+Los tests E2E requieren Google Chrome y usan un servidor y una base de pruebas independientes.
 
 Fuentes del negocio y contradicciones en docs/source-traceability.md. Preparación de feria, secretos, almacenamiento y restauración en docs/deployment.md. Especificación visual en docs/design-system.md y docs/creative-direction.md. Revisión y mediciones en docs/testing-strategy.md.

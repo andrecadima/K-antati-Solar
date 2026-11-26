@@ -3,6 +3,10 @@ import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 let db: DatabaseSync;
 export function database() {
+  if (process.env.VERCEL)
+    throw new Error(
+      "Vercel necesita DATABASE_URL con almacenamiento persistente.",
+    );
   if (db) return db;
   const path = resolve(
     /*turbopackIgnore: true*/ process.env.DATABASE_PATH ||
@@ -30,3 +34,45 @@ export type Lead = {
   status: string;
   created_at: string;
 };
+
+// Cloud requests use durable PostgreSQL; local demonstrations retain SQLite.
+export type SqlValue = string | number | null;
+let poolPromise: Promise<import("pg").Pool> | undefined;
+async function postgresPool() {
+  return (poolPromise ??= (async () => {
+    const [{ Pool }, { attachDatabasePool }] = await Promise.all([
+      import("pg"),
+      import("@vercel/functions"),
+    ]);
+    const pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      max: 3,
+      idleTimeoutMillis: 5000,
+      connectionTimeoutMillis: 10000,
+    });
+    if (process.env.VERCEL) attachDatabasePool(pool);
+    return pool;
+  })());
+}
+export async function query<T = Record<string, unknown>>(
+  sql: string,
+  values: SqlValue[] = [],
+): Promise<T[]> {
+  if (process.env.DATABASE_URL) {
+    let index = 0;
+    const parameterized = sql.replace(/\?/g, () => "$" + ++index);
+    return (await (await postgresPool()).query(parameterized, values))
+      .rows as T[];
+  }
+  const statement = database().prepare(sql);
+  if (/^\s*(SELECT|WITH)\b/i.test(sql) || /\bRETURNING\b/i.test(sql))
+    return statement.all(...values) as T[];
+  statement.run(...values);
+  return [];
+}
+export async function one<T = Record<string, unknown>>(
+  sql: string,
+  values: SqlValue[] = [],
+): Promise<T | undefined> {
+  return (await query<T>(sql, values))[0];
+}

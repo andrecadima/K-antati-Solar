@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./cinematic.css";
 import DeferredFont from "@/components/deferred-font";
 export const metadata: Metadata = {
   title: "K’antati Solar | Energía solar para tu hogar en Cochabamba",
@@ -19,16 +20,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <link
           rel="preload"
-          as="image"
-          type="image/avif"
-          imageSrcSet="/posters/stage-9-mobile.avif 780w, /posters/stage-9.avif 1200w"
-          imageSizes="(max-width:767px) 100vw,55vw"
-          fetchPriority="high"
-        />
-        <link
-          rel="preload"
           as="font"
-          href="/fonts/fraunces-latin-opsz-normal.woff2"
+          href="/fonts/fraunces-editorial.woff2"
           type="font/woff2"
           crossOrigin="anonymous"
         />

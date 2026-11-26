@@ -1,3 +1,5 @@
+> Iteración experimental: ver [Primera luz](cinematic/implementation.md), [dirección creativa](cinematic/creative-direction.md) y [sistema de diseño](cinematic/design-system.md). El texto siguiente documenta el baseline preservado.
+
 # Ejecución y despliegue
 ## Local / feria sin Internet
 1. Instalar Node 24+ y ejecutar npm ci.

@@ -12,7 +12,7 @@ import {
 export const runtime = "nodejs";
 export async function POST(req: Request) {
   if (!originOK(req)) return failure("Solicitud no permitida.", 403);
-  if (limited("admin-login", 10))
+  if (await limited("admin-login", 10))
     return failure("Demasiados intentos. Espera 15 minutos.", 429);
   try {
     const v = await jsonBody(req);
@@ -25,7 +25,7 @@ export async function POST(req: Request) {
         "No pudimos iniciar sesión. Revisa tus credenciales.",
         401,
       );
-    (await cookies()).set(cookieName, createSession(), {
+    (await cookies()).set(cookieName, await createSession(), {
       httpOnly: true,
       sameSite: "strict",
       secure: process.env.NODE_ENV === "production",
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
 export async function DELETE(req: Request) {
   if (!originOK(req)) return failure("Solicitud no permitida.", 403);
   const c = await cookies();
-  removeSession(c.get(cookieName)?.value || "");
+  await removeSession(c.get(cookieName)?.value || "");
   c.delete(cookieName);
   return Response.json({ ok: true });
 }

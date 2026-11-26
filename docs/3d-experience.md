@@ -1,3 +1,5 @@
+> Iteración experimental: ver [Primera luz](cinematic/implementation.md), [dirección creativa](cinematic/creative-direction.md) y [sistema de diseño](cinematic/design-system.md). El texto siguiente documenta el baseline preservado.
+
 # Experiencia 3D
 Escena procedural Three.js/R3F con maqueta de vivienda de dos plantas, losa con parapeto, garaje de teja, tanque y árboles. Cuatro módulos con textura local de 132 medias celdas, marco y superficie frontal/posterior. Las proporciones son ilustrativas: no equivalen a planos constructivos ni dimensiones del fabricante.
 

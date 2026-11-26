@@ -2,10 +2,9 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 export const links = [
-  ["beneficios", "Beneficios"],
   ["tecnologia", "Tecnología"],
   ["instalacion", "Instalación"],
-  ["soluciones", "Soluciones"],
+  ["servicios", "Servicios"],
   ["nosotros", "Nosotros"],
   ["contacto", "Contacto"],
 ];

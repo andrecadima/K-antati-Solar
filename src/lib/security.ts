@@ -5,8 +5,10 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import { cookies } from "next/headers";
-import { database } from "./db";
-export const cookieName = "kantati_session";
+import { one, query } from "./db";
+export { originOK } from "./request-origin";
+export const cookieName =
+  process.env.SESSION_COOKIE_NAME || "kantati_cinematic_session";
 const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 export function verifyPassword(password: string) {
   const encoded = process.env.ADMIN_PASSWORD_HASH || "";
@@ -24,38 +26,30 @@ export function verifyPassword(password: string) {
 export async function authorized() {
   const token = (await cookies()).get(cookieName)?.value;
   if (!token) return false;
-  return !!database()
-    .prepare("SELECT 1 FROM sessions WHERE token_hash=? AND expires>?")
-    .get(hash(token), Date.now());
+  return !!(await one(
+    "SELECT 1 FROM sessions WHERE token_hash=? AND expires>?",
+    [hash(token), Date.now()],
+  ));
 }
-export function createSession() {
+export async function createSession() {
   const token = randomBytes(32).toString("hex");
-  database().prepare("DELETE FROM sessions WHERE expires < ?").run(Date.now());
-  database()
-    .prepare("INSERT INTO sessions VALUES (?,?)")
-    .run(hash(token), Date.now() + 8 * 3600000);
+  await query("DELETE FROM sessions WHERE expires < ?", [Date.now()]);
+  await query("INSERT INTO sessions VALUES (?,?)", [
+    hash(token),
+    Date.now() + 8 * 3600000,
+  ]);
   return token;
 }
-export function removeSession(token: string) {
-  database()
-    .prepare("DELETE FROM sessions WHERE token_hash=?")
-    .run(hash(token));
+export async function removeSession(token: string) {
+  await query("DELETE FROM sessions WHERE token_hash=?", [hash(token)]);
 }
-export function originOK(req: Request) {
-  const origin = req.headers.get("origin");
-  return (
-    !!origin && origin === (process.env.APP_ORIGIN || new URL(req.url).origin)
+export async function limited(key: string, max: number, window = 15 * 60000) {
+  await query("DELETE FROM limits WHERE expires<?", [Date.now()]);
+  const r = await one<{ count: number }>(
+    "INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=limits.count+1 RETURNING count",
+    [hash(key), Date.now() + window],
   );
-}
-export function limited(key: string, max: number, window = 15 * 60000) {
-  const d = database();
-  d.prepare("DELETE FROM limits WHERE expires<?").run(Date.now());
-  const r = d
-    .prepare(
-      "INSERT INTO limits(key,count,expires) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count=count+1 RETURNING count",
-    )
-    .get(hash(key), Date.now() + window) as { count: number };
-  return r.count > max;
+  return (r?.count ?? max + 1) > max;
 }
 export async function jsonBody(req: Request) {
   if (Number(req.headers.get("content-length")) > 16000)

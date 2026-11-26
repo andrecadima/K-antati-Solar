@@ -1,3 +1,5 @@
+> Iteración experimental: ver [Primera luz](cinematic/implementation.md), [dirección creativa](cinematic/creative-direction.md) y [sistema de diseño](cinematic/design-system.md). El texto siguiente documenta el baseline preservado.
+
 # Arquitectura propuesta
 
 Codex es responsable técnico. Decisión inicial: Next.js + React + TypeScript, CSS con tokens del diseño de Claude y Tailwind si aporta claridad; Zod para validar. Un servidor Node con SQLite en volumen persistente es suficiente para 100 contactos y demostración local sin internet. No desplegar SQLite sobre filesystem efímero. No se aprovisionan servicios pagados.

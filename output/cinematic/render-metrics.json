@@ -1,0 +1,218 @@
+[
+  {
+    "name": "install-1",
+    "calls": 58,
+    "triangles": 7138,
+    "stage": 1,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      19,
+      11.546358459186228,
+      -26.453641540813774
+    ]
+  },
+  {
+    "name": "install-1-mobile",
+    "calls": 55,
+    "triangles": 6898,
+    "stage": 1,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      19,
+      11.58302803868264,
+      -26.41697196131736
+    ]
+  },
+  {
+    "name": "install-2",
+    "calls": 60,
+    "triangles": 7164,
+    "stage": 2,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      14.71757687848858,
+      13.284726936453426,
+      -20.00460762988401
+    ]
+  },
+  {
+    "name": "install-2-mobile",
+    "calls": 55,
+    "triangles": 6816,
+    "stage": 2,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      14.899721184902289,
+      13.230083644529314,
+      -20.259609658863205
+    ]
+  },
+  {
+    "name": "install-3",
+    "calls": 56,
+    "triangles": 7314,
+    "stage": 3,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      13.941922596326897,
+      11.340250773433944,
+      -18.74275850777337
+    ]
+  },
+  {
+    "name": "install-3-mobile",
+    "calls": 53,
+    "triangles": 7126,
+    "stage": 3,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      14.267332796531278,
+      11.382695582156254,
+      -19.20965140371879
+    ]
+  },
+  {
+    "name": "install-4",
+    "calls": 72,
+    "triangles": 7426,
+    "stage": 4,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      14.043661800165104,
+      11.763983895245957,
+      -18.919516857378724
+    ]
+  },
+  {
+    "name": "install-4-mobile",
+    "calls": 69,
+    "triangles": 7238,
+    "stage": 4,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      14.233093467193621,
+      11.773004450818744,
+      -19.190133524562317
+    ]
+  },
+  {
+    "name": "install-5",
+    "calls": 75,
+    "triangles": 7498,
+    "stage": 5,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      17.360942292848012,
+      8.81554502610471,
+      -17.570560363218345
+    ]
+  },
+  {
+    "name": "install-5-mobile",
+    "calls": 72,
+    "triangles": 7310,
+    "stage": 5,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      17.356778447364448,
+      8.807455269165214,
+      -17.54914630073145
+    ]
+  },
+  {
+    "name": "install-6",
+    "calls": 78,
+    "triangles": 7674,
+    "stage": 6,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      19.937964679682445,
+      10.59305298047633,
+      -26.937964679682445
+    ]
+  },
+  {
+    "name": "install-6-mobile",
+    "calls": 75,
+    "triangles": 7434,
+    "stage": 6,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      19.959826859476422,
+      10.560259710785365,
+      -26.959826859476422
+    ]
+  },
+  {
+    "name": "module-front",
+    "calls": 10,
+    "triangles": 68,
+    "stage": 9,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      0,
+      1,
+      5.8
+    ]
+  },
+  {
+    "name": "module-front-mobile",
+    "calls": 10,
+    "triangles": 68,
+    "stage": 9,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      0,
+      1,
+      5.8
+    ]
+  },
+  {
+    "name": "module-back",
+    "calls": 10,
+    "triangles": 68,
+    "stage": 9,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      0,
+      1,
+      5.8
+    ]
+  },
+  {
+    "name": "module-back-mobile",
+    "calls": 10,
+    "triangles": 68,
+    "stage": 9,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      0,
+      1,
+      5.8
+    ]
+  },
+  {
+    "name": "hero-maqueta",
+    "calls": 58,
+    "triangles": 7138,
+    "stage": 1,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      19,
+      11.576903656244598,
+      -26.423096343755404
+    ]
+  },
+  {
+    "name": "hero-maqueta-mobile",
+    "calls": 55,
+    "triangles": 6898,
+    "stage": 1,
+    "cameraMode": "damped",
+    "cameraPosition": [
+      22.746026868554534,
+      12.832450415234343,
+      -31.827152906640393
+    ]
+  }
+]
